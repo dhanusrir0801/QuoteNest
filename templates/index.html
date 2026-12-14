@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteNest — A little inspiration can change your entire day.</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- A. Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="QuoteNest Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+            <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+          </svg>
+        </span>
+        <span class="brand-name">Quote<span>Nest</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#history" class="nav-link">Quote History</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. Hero Section & C. Main Quote Card -->
+    <section class="hero-section" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">QuoteNest Editorial</p>
+          <h1 class="hero-title">Find Your Daily Inspiration</h1>
+          <p class="hero-subtitle">Discover meaningful words that inspire your next step.</p>
+          <p class="tagline-note">“A little inspiration can change your entire day.”</p>
+        </div>
+
+        <!-- C. Main Quote Card -->
+        <article class="quote-card" aria-live="polite" aria-busy="false" id="quote-card">
+          <div class="quote-icon-badge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.192 15.757c0-.88-.23-1.618-.69-2.217-.326-.412-.768-.683-1.327-.812-.55-.128-1.07-.137-1.54-.028-.16-.95.1-1.956.76-3.022.66-1.065 1.515-1.867 2.558-2.403L9.373 5c-.8.396-1.56.898-2.26 1.505-.71.607-1.34 1.305-1.9 2.094s-.98 1.68-1.25 2.69-.346 2.04-.217 3.09c.168 1.4.65 2.52 1.448 3.36.8.833 1.802 1.25 3.008 1.25 1.035 0 1.9-.32 2.597-.96.696-.64 1.044-1.466 1.044-2.478l-.65-.134zm9.963 0c0-.88-.23-1.618-.69-2.217-.326-.42-.77-.692-1.327-.817-.56-.124-1.074-.13-1.54-.022-.16-.94.09-1.95.75-3.02.66-1.06 1.514-1.86 2.557-2.4L19.39 5c-.8.396-1.555.898-2.26 1.505-.708.607-1.34 1.305-1.894 2.094-.556.79-.97 1.68-1.24 2.69-.273 1-.345 2.04-.217 3.09.165 1.4.646 2.52 1.44 3.36.8.833 1.802 1.25 3.007 1.25 1.035 0 1.9-.32 2.598-.96.695-.64 1.043-1.466 1.043-2.478l-.613-.134z" />
+            </svg>
+          </div>
+
+          <!-- Loading Overlay / Indicator -->
+          <div class="quote-loading hidden" id="quote-loading" role="status" aria-label="Fetching a new quote">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="loading-label">Curating a fresh quote...</span>
+          </div>
+
+          <blockquote class="quote-body" id="quote-text">
+            Click “Generate New Quote” to pull a fresh thought and save it to your personal collection.
+          </blockquote>
+
+          <div class="quote-footer">
+            <p class="quote-author" id="quote-author">— Ready when you are</p>
+            <p class="status-feedback hidden" id="status-feedback" role="status"></p>
+          </div>
+
+          <div class="quote-actions">
+            <button type="button" class="btn-generate" id="generate-quote-btn">
+              <span class="btn-spinner hidden" id="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-text" id="btn-text">Generate New Quote</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- D. Quote History Section -->
+    <section class="history-section" id="history">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Recent Archive</p>
+          <h2>Quote History</h2>
+          <p class="section-subtitle">Your last 10 unique quotes, persistently stored in SQLite.</p>
+        </div>
+
+        <div class="history-error hidden" id="history-error" role="alert"></div>
+
+        <div class="history-empty hidden" id="history-empty">
+          <p class="empty-title">No quote history yet</p>
+          <p class="empty-copy">Generate your first quote above to begin building your timeline.</p>
+        </div>
+
+        <div class="history-timeline" id="history-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container about-card">
+        <div>
+          <p class="eyebrow">About QuoteNest</p>
+          <h2>Thoughtful Design Meets Reliable Persistence</h2>
+          <p class="about-copy">
+            QuoteNest pairs a calm, editorial reading surface with a dependable Python Flask backend and SQLite storage. Every quote is fetched server-side, deduplicated automatically so your history stays meaningful, and preserved across application restarts.
+          </p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-pill">
+            <strong>Server-Side Fetching</strong>
+            <span>Powered by Python requests &amp; DummyJSON</span>
+          </div>
+          <div class="highlight-pill">
+            <strong>Smart Deduplication</strong>
+            <span>Unique quotes saved cleanly in quotes.db</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- E. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>QuoteNest</strong>
+        <span>A little inspiration can change your entire day.</span>
+      </div>
+      <div class="footer-meta">
+        <span>Built with Flask and SQLite</span>
+        <span class="dot" aria-hidden="true">•</span>
+        <span>&copy; 2026 QuoteNest. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
